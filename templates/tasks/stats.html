@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+{% block title %}Statistiques & Primes | ESMT Manager{% endblock %}
+
+{% block content %}
+<div style="margin-bottom: 2rem;">
+    <h1>Statistiques de performance</h1>
+    <p style="color: var(--medium-grey);">Suivi des tâches et calcul des primes selon le barème ESMT.</p>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(450px, 1fr)); gap: 2rem;">
+    <!-- Stats Trimestrielles -->
+    <div class="card">
+        <h2 style="margin-bottom: 1.5rem; display: flex; justify-content: space-between; align-items: center;">
+            Trimestriel
+            <span class="badge">Q{{ now.month|add:"-1"|divisibleby:3|yesno:"4,1" }}</span> <!-- Simplified logic for UI -->
+        </h2>
+        <div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+            <div style="flex: 1; text-align: center;">
+                <div style="font-size: 2.5rem; font-weight: 700;">{{ stats.quarterly.total }}</div>
+                <div style="color: var(--medium-grey); font-size: 0.8rem; text-transform: uppercase;">Total Tâches</div>
+            </div>
+            <div style="flex: 1; text-align: center; border-left: 1px solid rgba(255,255,255,0.05); border-right: 1px solid rgba(255,255,255,0.05);">
+                <div style="font-size: 2.5rem; font-weight: 700; color: #4caf50;">{{ stats.quarterly.on_time }}</div>
+                <div style="color: var(--medium-grey); font-size: 0.8rem; text-transform: uppercase;">À temps</div>
+            </div>
+            <div style="flex: 1; text-align: center;">
+                <div style="font-size: 2.5rem; font-weight: 700;">{{ stats.quarterly.percentage }}%</div>
+                <div style="color: var(--medium-grey); font-size: 0.8rem; text-transform: uppercase;">Réussite</div>
+            </div>
+        </div>
+        
+        {% if user.profile.user_type == 'professor' %}
+        <div style="background: var(--dark-grey); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--pure-white);">
+            <div style="color: var(--medium-grey); font-size: 0.8rem; text-transform: uppercase;">Prime estimée</div>
+            <div style="font-size: 2rem; font-weight: 700; margin-top: 5px;">{{ stats.quarterly.prime }} FCFA</div>
+            <p style="font-size: 0.75rem; margin-top: 10px; color: var(--medium-grey);">
+                Barème : 90% = 30k | 100% = 100k
+            </p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- Stats Annuelles -->
+    <div class="card">
+        <h2 style="margin-bottom: 1.5rem;">Annuel</h2>
+        <div style="display: flex; gap: 2rem; margin-bottom: 2rem;">
+            <div style="flex: 1; text-align: center;">
+                <div style="font-size: 2.5rem; font-weight: 700;">{{ stats.annual.total }}</div>
+                <div style="color: var(--medium-grey); font-size: 0.8rem; text-transform: uppercase;">Total Tâches</div>
+            </div>
+            <div style="flex: 1; text-align: center; border-left: 1px solid rgba(255,255,255,0.05); border-right: 1px solid rgba(255,255,255,0.05);">
+                <div style="font-size: 2.5rem; font-weight: 700; color: #4caf50;">{{ stats.annual.on_time }}</div>
+                <div style="color: var(--medium-grey); font-size: 0.8rem; text-transform: uppercase;">À temps</div>
+            </div>
+            <div style="flex: 1; text-align: center;">
+                <div style="font-size: 2.5rem; font-weight: 700;">{{ stats.annual.percentage }}%</div>
+                <div style="color: var(--medium-grey); font-size: 0.8rem; text-transform: uppercase;">Réussite</div>
+            </div>
+        </div>
+        
+        {% if user.profile.user_type == 'professor' %}
+        <div style="background: var(--dark-grey); padding: 1.5rem; border-radius: 8px; border-left: 4px solid var(--pure-white);">
+            <div style="color: var(--medium-grey); font-size: 0.8rem; text-transform: uppercase;">Prime cumulée</div>
+            <div style="font-size: 2rem; font-weight: 700; margin-top: 5px;">{{ stats.annual.prime }} FCFA</div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

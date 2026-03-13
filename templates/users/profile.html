@@ -1,0 +1,54 @@
+{% extends 'base.html' %}
+{% block title %}Mon Profil | ESMT Manager{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <h2>Mon Profil</h2>
+        <div style="text-align: center; margin-bottom: 2rem;">
+            {% if user.profile.avatar %}
+                <img src="{{ user.profile.avatar.url }}" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; border: 3px solid var(--dark-grey);">
+            {% else %}
+                <div style="width: 120px; height: 120px; border-radius: 50%; background: var(--dark-grey); display: inline-flex; align-items: center; justify-content: center; font-size: 3rem; color: var(--medium-grey);">
+                    {{ user.username|first|upper }}
+                </div>
+            {% endif %}
+            <div style="margin-top: 1rem;">
+                <span class="badge" style="background: var(--pure-white); color: var(--primary-black); font-weight: bold;">
+                    {{ user.profile.get_user_type_display }}
+                </span>
+            </div>
+        </div>
+
+        <form method="post" enctype="multipart/form-data">
+            {% csrf_token %}
+            <div class="input-group">
+                <label>Nom d'utilisateur</label>
+                <input type="text" value="{{ user.username }}" disabled style="opacity: 0.6; cursor: not-allowed;">
+            </div>
+            
+            <div class="input-group">
+                <label>Email</label>
+                <input type="email" name="email" value="{{ user.email }}" required>
+            </div>
+
+            {% for field in form %}
+                {% if field.name != 'user_type' %}
+                <div class="input-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                </div>
+                {% endif %}
+            {% endfor %}
+
+            <button type="submit" style="width: 100%; margin-top: 1.5rem;">Sauvegarder les modifications</button>
+        </form>
+
+        <div style="margin-top: 2rem; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1.5rem; text-align: center;">
+            <a href="{% url 'password_change' %}" style="color: var(--medium-grey); text-decoration: none; font-size: 0.9rem;">
+                Modifier le mot de passe →
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}

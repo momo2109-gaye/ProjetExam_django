@@ -1,0 +1,34 @@
+{% extends 'base.html' %}
+{% block title %}{% if form.instance.pk %}Modifier{% else %}Nouvelle{% endif %} Tâche | ESMT Manager{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <h2>{% if form.instance.pk %}Modifier la Tâche{% else %}Ajouter une Tâche{% endif %}</h2>
+        <p style="color: var(--medium-grey); margin-bottom: 1.5rem;">
+            Projet : <strong>{% if project %}{{ project.name }}{% else %}{{ form.instance.project.name }}{% endif %}</strong>
+        </p>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="input-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small style="color: var(--medium-grey); font-size: 0.8rem;">{{ field.help_text }}</small>
+                    {% endif %}
+                    {% for error in field.errors %}
+                        <div style="color: #ff6b6b; font-size: 0.8rem; margin-top: 4px;">{{ error }}</div>
+                    {% endfor %}
+                </div>
+            {% endfor %}
+            <button type="submit" style="width: 100%; margin-top: 1.5rem;">
+                {% if form.instance.pk %}Enregistrer{% else %}Créer la tâche{% endif %}
+            </button>
+        </form>
+        <div style="margin-top: 1.5rem; text-align: center;">
+            <a href="{% url 'project_list' %}" style="color: var(--medium-grey); text-decoration: none;">← Retour aux projets</a>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,99 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}ProjetExam{% endblock %}</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+    <style>
+        nav {
+            background: var(--secondary-black);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.3);
+        }
+        nav a {
+            color: var(--pure-white);
+            text-decoration: none;
+            margin-left: 1.5rem;
+            font-size: 0.9rem;
+            transition: var(--transition);
+        }
+        nav a:hover { color: var(--medium-grey); }
+        .main-content {
+            margin-top: 80px;
+            padding: 2rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .card {
+            background: var(--secondary-black);
+            padding: 1.5rem;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+            border: 1px solid rgba(255,255,255,0.05);
+        }
+        .badge {
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            background: var(--dark-grey);
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        th, td {
+            text-align: left;
+            padding: 1rem;
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+        }
+        th { color: var(--medium-grey); text-transform: uppercase; font-size: 0.75rem; letter-spacing: 1px; }
+    </style>
+</head>
+<body>
+    <nav>
+        <style>
+            .navbar-brand:hover i {
+                transform: rotate(-15deg) scale(1.1);
+            }
+            .navbar-brand i {
+                transition: var(--transition);
+            }
+        </style>
+        <div class="navbar-brand" style="font-weight: 700; font-size: 1.2rem; letter-spacing: -1px; display: flex; align-items: center; cursor: pointer;">
+            <i class="fas fa-graduation-cap" style="margin-right: 10px; color: var(--pure-white);"></i>
+            <span>ESMT <span style="color: var(--medium-grey)">Manager</span></span>
+        </div>
+        <div>
+            {% if user.is_authenticated %}
+                <a href="{% url 'project_list' %}">Projets</a>
+                <a href="{% url 'task_list' %}">Tâches</a>
+                <a href="{% url 'stats_dashboard' %}">Statistiques</a>
+
+                <a href="{% url 'profile' %}">Mon Profil ({{ user.username }})</a>
+
+                <form action="{% url 'logout' %}" method="post" style="display: inline; margin-left: 1.5rem;">
+                    {% csrf_token %}
+                    <button type="submit" style="background: none; color: var(--pure-white); border: none; padding: 0; margin: 0; font-size: 0.9rem; cursor: pointer; text-transform: none; box-shadow: none;">Déconnexion</button>
+                </form>
+            {% else %}
+                <a href="{% url 'login' %}">Connexion</a>
+                <a href="{% url 'register' %}">Inscription</a>
+            {% endif %}
+        </div>
+    </nav>
+    <div class="main-content">
+        {% block content %}{% endblock %}
+    </div>
+</body>
+</html>

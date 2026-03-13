@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+{% block title %}Mes Tâches | ESMT Manager{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Toutes mes Tâches</h1>
+    <div style="display: flex; gap: 10px;">
+        <span class="badge" style="background: var(--dark-grey);">{{ tasks.count }} Total</span>
+    </div>
+</div>
+
+<div class="card" style="padding: 0; overflow: hidden;">
+    <table style="width: 100%; border-collapse: collapse;">
+        <thead>
+            <tr style="background: rgba(255,255,255,0.02);">
+                <th style="padding: 1.25rem;">Tâche</th>
+                <th>Projet</th>
+                <th>Date Limite</th>
+                <th>Assigné à</th>
+                <th>Statut</th>
+                <th style="text-align: right; padding-right: 1.25rem;">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for task in tasks %}
+            <tr style="transition: background 0.2s;" onmouseover="this.style.background='rgba(255,255,255,0.01)'" onmouseout="this.style.background='transparent'">
+                <td style="padding: 1.25rem;">
+                    <div style="font-weight: 600; color: var(--pure-white);">{{ task.title }}</div>
+                    <div style="font-size: 0.8rem; color: var(--medium-grey); margin-top: 4px;">{{ task.description|truncatechars:50 }}</div>
+                </td>
+                <td>{{ task.project.name }}</td>
+                <td>
+                    <span style="{% if task.deadline < today %}color: #ff6b6b; font-weight: bold;{% endif %}">
+                        {{ task.deadline|date:"d M Y" }}
+                    </span>
+                </td>
+                <td>
+                    {% if task.assigned_to %}
+                        <div style="display: flex; align-items: center; gap: 8px;">
+                            <div style="width: 24px; height: 24px; border-radius: 50%; background: var(--dark-grey); display: flex; align-items: center; justify-content: center; font-size: 0.7rem;">
+                                {{ task.assigned_to.username|first|upper }}
+                            </div>
+                            {{ task.assigned_to.username }}
+                        </div>
+                    {% else %}
+                        <span style="color: var(--dark-grey);">Non assigné</span>
+                    {% endif %}
+                </td>
+                <td>
+                    {% if task.status == 'done' %}
+                        <span class="badge" style="background: #2e7d32; color: white;">Terminé</span>
+                    {% elif task.status == 'in_progress' %}
+                        <span class="badge" style="background: #1565c0; color: white;">En cours</span>
+                    {% else %}
+                        <span class="badge">À faire</span>
+                    {% endif %}
+                </td>
+                <td style="text-align: right; padding-right: 1.25rem;">
+                    <a href="{% url 'task_edit' task.pk %}" style="color: var(--pure-white); margin-right: 15px; text-decoration: none; font-size: 0.85rem;">Modifier</a>
+                    {% if task.project.creator == user %}
+                        <a href="{% url 'task_delete' task.pk %}" style="color: #ff6b6b; text-decoration: none; font-size: 0.85rem;" onclick="return confirm('Supprimer cette tâche ?')">Supprimer</a>
+                    {% endif %}
+                </td>
+            </tr>
+            {% empty %}
+            <tr>
+                <td colspan="6" style="padding: 4rem; text-align: center; color: var(--medium-grey);">
+                    Aucune tâche trouvée pour le moment.
+                </td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

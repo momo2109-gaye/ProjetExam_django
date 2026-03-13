@@ -1,0 +1,41 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inscription | ProjetExam</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="auth-container">
+        <h2>Inscription</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="input-group">
+                    <label style="font-size: 0.8rem; color: var(--medium-grey); margin-bottom: 2px;">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small style="font-size: 0.75rem; color: #888; margin-top: 4px; display: block; line-height: 1.2;">
+                            {{ field.help_text|safe }}
+                        </small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <div class="input-group">
+                <label style="font-size: 0.8rem; color: var(--medium-grey); margin-bottom: 2px;">Type d'utilisateur</label>
+                <select name="user_type">
+                    <option value="student">Étudiant</option>
+                    <option value="professor">Professeur</option>
+                </select>
+            </div>
+            <button type="submit">S'inscrire</button>
+        </form>
+
+        <div class="links">
+            <p>Déjà un compte ? <a href="{% url 'login' %}">Se connecter</a></p>
+        </div>
+    </div>
+</body>
+</html>

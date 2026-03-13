@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}{% if form.instance.pk %}Modifier{% else %}Nouveau{% endif %} Projet | ESMT Manager{% endblock %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 0 auto;">
+    <div class="card">
+        <h2>{% if form.instance.pk %}Modifier le Projet{% else %}Créer un Projet{% endif %}</h2>
+        <form method="post">
+            {% csrf_token %}
+            {% for field in form %}
+                <div class="input-group">
+                    <label>{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.help_text %}
+                        <small style="color: var(--medium-grey); font-size: 0.8rem;">{{ field.help_text }}</small>
+                    {% endif %}
+                </div>
+            {% endfor %}
+            <button type="submit" style="width: 100%; margin-top: 1.5rem;">
+                {% if form.instance.pk %}Mettre à jour{% else %}Créer le projet{% endif %}
+            </button>
+        </form>
+        <div style="margin-top: 1.5rem; text-align: center;">
+            <a href="{% url 'project_list' %}" style="color: var(--medium-grey); text-decoration: none;">← Retour à la liste</a>
+        </div>
+    </div>
+</div>
+
+<style>
+    /* Styling for the members checkboxes */
+    #id_members {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 10px;
+        background: var(--dark-grey);
+        padding: 15px;
+        border-radius: 8px;
+        max-height: 200px;
+        overflow-y: auto;
+    }
+    #id_members div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        font-size: 0.9rem;
+    }
+    input[type="checkbox"] {
+        accent-color: var(--pure-white);
+        width: 18px;
+        height: 18px;
+    }
+</style>
+{% endblock %}

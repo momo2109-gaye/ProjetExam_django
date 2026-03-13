@@ -1,0 +1,59 @@
+{% extends 'base.html' %}
+{% block title %}Mes Projets | ESMT Manager{% endblock %}
+
+{% block content %}
+<div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+    <h1>Mes Projets</h1>
+    <a href="{% url 'project_create' %}" class="button" style="background: var(--pure-white); color: var(--primary-black); padding: 0.8rem 1.5rem; border-radius: 8px; text-decoration: none; font-weight: 600;">+ Nouveau Projet</a>
+</div>
+
+<div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(350px, 1fr)); gap: 1.5rem;">
+    {% for project in projects %}
+    <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 1rem;">
+            <h3 style="color: var(--pure-white);">{{ project.name }}</h3>
+            {% if project.creator == user %}
+                <span class="badge" style="background: #2e7d32; color: white;">Créateur</span>
+            {% else %}
+                <span class="badge">Membre</span>
+            {% endif %}
+        </div>
+        <p style="color: var(--medium-grey); font-size: 0.9rem; margin-bottom: 1.5rem; min-height: 3rem;">
+            {{ project.description|truncatewords:20 }}
+        </p>
+        <div style="margin-bottom: 1.5rem;">
+            <h4 style="color: var(--medium-grey); font-size: 0.8rem; text-transform: uppercase; margin-bottom: 0.5rem;">Tâches</h4>
+            <ul style="list-style: none; font-size: 0.9rem;">
+                {% for task in project.tasks.all|slice:":3" %}
+                    <li style="margin-bottom: 5px; display: flex; justify-content: space-between;">
+                        <span>{{ task.title }}</span>
+                        <span class="badge" style="font-size: 0.7rem; opacity: 0.8;">{{ task.get_status_display }}</span>
+                    </li>
+                {% empty %}
+                    <li style="color: var(--dark-grey);">Aucune tâche</li>
+                {% endfor %}
+                {% if project.tasks.count > 3 %}
+                    <li style="color: var(--medium-grey); font-size: 0.75rem;">+ {{ project.tasks.count|add:"-3" }} autres...</li>
+                {% endif %}
+            </ul>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.05); padding-top: 1rem;">
+            <div>
+                {% if project.creator == user %}
+                    <a href="{% url 'task_create' project.pk %}" style="color: var(--pure-white); margin-right: 15px; text-decoration: none; font-size: 0.85rem; font-weight: 600;">+ Tâche</a>
+                {% endif %}
+                <a href="{% url 'project_edit' project.pk %}" style="color: var(--medium-grey); margin-right: 15px; text-decoration: none; font-size: 0.85rem;">Modifier</a>
+                {% if project.creator == user %}
+                <a href="{% url 'project_delete' project.pk %}" style="color: #ff6b6b; text-decoration: none; font-size: 0.85rem;">Supprimer</a>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+    {% empty %}
+    <div class="card" style="grid-column: 1 / -1; text-align: center; padding: 4rem;">
+        <p style="color: var(--medium-grey);">Aucun projet trouvé. Commencez par en créer un !</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
